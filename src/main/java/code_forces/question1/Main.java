@@ -11,47 +11,13 @@ public class Main {
     */
 
     static final boolean firstLineContainsNumberOfTestCases = true;
-
-    static void solve() throws Exception {
-        int n = nextInt();
-        int x = nextInt();
-        int[] arr = new int[n];
-        for (int i = 0; i < n; i++) {
-            arr[i] = nextInt();
-        }
-
-        StringBuilder sb = new StringBuilder("-");
-
-        long start = arr[0];
-
-        for (int i = 1; i < n; i++) {
-            long v = arr[i];
-            if (start > v) {
-                if (start <= v + x) {
-                    sb.append("+");
-                    v += x;
-                } else if (start <= v * x) {
-                    sb.append("*");
-                    v *= x;
-                } else {
-                    println("-1");
-                    return;
-                }
-            } else {
-                sb.append("-");
-            }
-
-            start = v;
-        }
-
-        println(sb.toString());
-    }
-
     static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-
     static StringTokenizer st;
     static StringBuilder out = new StringBuilder();
     static boolean newLine = false;
+
+    static void solve() throws Exception {
+    }
 
     static String next() throws IOException {
         while (st == null || !st.hasMoreTokens()) {

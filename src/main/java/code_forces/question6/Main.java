@@ -3,7 +3,6 @@ package code_forces.question6;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.PriorityQueue;
 import java.util.StringTokenizer;
 
 public class Main {
@@ -12,15 +11,13 @@ public class Main {
     */
 
     static final boolean firstLineContainsNumberOfTestCases = true;
-
-    static void solve() throws Exception {
-    }
-
     static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-
     static StringTokenizer st;
     static StringBuilder out = new StringBuilder();
     static boolean newLine = false;
+
+    static void solve() throws Exception {
+    }
 
     static String next() throws IOException {
         while (st == null || !st.hasMoreTokens()) {
@@ -53,12 +50,12 @@ public class Main {
             solve();
             numberOfTestCases--;
         }
-
-        System.out.println(out);
     }
 
     public static void main(String[] args) throws Exception {
         runTestCases();
+
+        System.out.println(out);
     }
 
     public static String test(String input) throws Exception {

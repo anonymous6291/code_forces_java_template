@@ -23,7 +23,7 @@ public class Main {
             case 8 -> code_forces.question8.Main.test(input);
             case 9 -> code_forces.question9.Main.test(input);
             case 10 -> code_forces.question10.Main.test(input);
-            default -> throw new IllegalStateException("Unexpected value: " + questionNumber);
+            default -> throw new IllegalArgumentException("Unexpected value: " + questionNumber);
         };
 
         System.out.println("\nOutput:\n");
@@ -35,30 +35,33 @@ public class Main {
             System.out.println("\nTestcase failed.\n");
 
             String expectedHeader = "Expected";
+            String resultHeader = "Result";
 
             String[] r1 = result.split("\n");
             String[] r2 = expectedOutput.split("\n");
 
-            int length = expectedHeader.length();
+            int maxLength = Math.max(resultHeader.length(), expectedHeader.length());
 
-            for (int i = 0; i < r2.length; i++) {
-                length = Math.max(length, r2[i].length());
+            for (String s : r1) {
+                maxLength = Math.max(maxLength, s.length());
             }
 
-            String space = " ".repeat(length);
+            for (String s : r2) {
+                maxLength = Math.max(maxLength, s.length());
+            }
+
             String separatorSpace = " ".repeat(7);
 
             int n = Math.max(r1.length, r2.length);
 
-            System.out.print("[");
-            System.out.print(expectedHeader);
-            System.out.print("]");
-            System.out.print(space.substring(expectedHeader.length()));
+            System.out.print(format(expectedHeader, maxLength));
 
             System.out.print(separatorSpace);
             System.out.print("->");
             System.out.print(separatorSpace);
-            System.out.println("[Result]");
+
+            System.out.println(format(resultHeader, maxLength));
+            System.out.println();
 
             for (int i = 0; i < n; i++) {
 
@@ -66,10 +69,7 @@ public class Main {
                 if (i < r2.length) {
                     expected = r2[i];
                 }
-                System.out.print("[");
-                System.out.print(expected);
-                System.out.print("]");
-                System.out.print(space.substring(expected.length()));
+                System.out.print(format(expected, maxLength));
 
                 System.out.print(separatorSpace);
                 System.out.print("->");
@@ -79,10 +79,8 @@ public class Main {
                 if (i < r1.length) {
                     output = r1[i];
                 }
-                System.out.print("[");
-                System.out.print(output);
-                System.out.print("]");
-                System.out.print(space.substring(output.length()));
+
+                System.out.print(format(output, maxLength));
 
                 String sign = "✅";
                 if (i >= r1.length || i >= r2.length || !r1[i].equals(r2[i])) {
@@ -94,5 +92,16 @@ public class Main {
 
             System.out.println("\nTestcase failed.");
         }
+    }
+
+    static String format(String target, int maxLength) {
+        return "["
+                .concat(target)
+                .concat("]")
+                .concat(
+                        " ".repeat(
+                                Math.max(0, maxLength - target.length())
+                        )
+                );
     }
 }
