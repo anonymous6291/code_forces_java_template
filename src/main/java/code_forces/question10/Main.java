@@ -17,6 +17,7 @@ public class Main {
     static boolean newLine = false;
 
     static void solve() throws Exception {
+        // Solution
     }
 
     static String next() throws IOException {
