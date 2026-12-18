@@ -48,6 +48,7 @@ public class Main {
 
         while (numberOfTestCases > 0) {
             solve();
+            println();
             numberOfTestCases--;
         }
     }
@@ -86,5 +87,27 @@ public class Main {
     static void println(Object obj) {
         print(obj);
         newLine = true;
+    }
+
+    static void println() {
+        newLine = true;
+    }
+
+    static int[] readIntArray(int size) throws IOException {
+        int[] arr = new int[size];
+
+        for (int i = 0; i < size; i++)
+            arr[i] = nextInt();
+
+        return arr;
+    }
+
+    static long[] readLongArray(int size) throws IOException {
+        long[] arr = new long[size];
+
+        for (int i = 0; i < size; i++)
+            arr[i] = nextLong();
+
+        return arr;
     }
 }
